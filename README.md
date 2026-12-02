@@ -40,7 +40,9 @@
 | 仅尺度 | 0.347 / 0.492 | 0.370 / 0.463 | 0.083 / 0.919 |
 | 尺度与偏移 | 0.100 / 0.901 | 0.057 / 0.959 | 0.073 / 0.936 |
 
-容量对照（同一批 306 张）：DA-V2-Small 24.8 M / 0.0641，DA-V2-Base 97.5 M / 0.0599，MiDaS 123.1 M / 0.0990，DA-V3 135.4 M / 0.0744。
+容量对照（同一批 654 张）：DA-V2-Small 24.8 M / 0.0616，DA-V2-Base 97.5 M / 0.0573，MiDaS 123.1 M / 0.1001，DA-V3 135.4 M / 0.0732。
+
+配对 bootstrap（10 000 次重采样，逐图 AbsRel 均值差）：容量 ×4 为 $+0.0044$，95% CI $[+0.0034,+0.0054]$；监督范式为 $+0.0429$，CI $[+0.0398,+0.0461]$——两者均不含 0，效应量相差 9.8 倍。
 
 ## 目录结构
 
@@ -53,7 +55,8 @@ code/
   eval.py              # 评测主程序：双对齐协议 + 8 项指标
   efficiency.py        # 参数量 / 时延 / 吞吐 / 峰值显存
   analyze.py           # 对齐自由度分解 + 误差分布 + 失败案例
-  subset_capacity.py   # 同子集容量对照（纯计算，复用缓存预测）
+  bootstrap_ci.py      # 配对 bootstrap：关键对比的 95% 置信区间
+  subset_capacity.py   # 子集容量对照（纯计算，复用缓存预测；现已被全量结果取代）
   figures.py           # 定性对比图与效率图
   gen_tables.py        # 结果表
   gen_tables2.py       # 补充分析表
@@ -94,6 +97,7 @@ python code/eval.py --model da2s        # 容量对照
 python code/efficiency.py
 python code/analyze.py
 python code/subset_capacity.py
+python code/bootstrap_ci.py             # 配对 bootstrap 置信区间
 python code/gen_tables.py && python code/gen_tables2.py
 ```
 
