@@ -7,7 +7,7 @@ RES = os.path.join(ROOT, "results")
 OUT = r"E:/cv_paper/tables"
 os.makedirs(OUT, exist_ok=True)
 
-LABEL = {"midas": "MiDaS-DPT-Hybrid", "da2": "DA-V2-Base", "da3": "DA-V3-Base"}
+LABEL = {"midas": "MiDaS", "da2": "DA-V2", "da3": "DA-V3"}  # 简称在第 4 节开头定义
 ORDER = ["midas", "da2", "da3"]
 COLS = ["absrel", "rmse", "rmse_log", "d1", "d2", "d3"]
 HEAD = [r"AbsRel$\downarrow$", r"RMSE$\downarrow$", r"RMSE$_{\log}\downarrow$",
@@ -25,10 +25,9 @@ def table(summary, tag, caption, label, ref):
         r"\centering",
         r"\caption{%s}" % caption,
         r"\label{%s}" % ref,
-        r"\zihao{-5}",
-        r"\setlength{\tabcolsep}{6pt}",
-        r"\resizebox{\columnwidth}{!}{%",
-        r"\begin{tabular}{@{}l" + "c" * len(COLS) + r"@{}}",
+        r"\zihao{6}",
+        r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l" + "c" * len(COLS) + r"@{}}",
         r"\toprule",
         "方法 & " + " & ".join(HEAD) + r" \\",
         r"\midrule",
@@ -46,7 +45,7 @@ def table(summary, tag, caption, label, ref):
         lines.append("%s & %s \\\\" % (LABEL[m], " & ".join(cells)))
     lines += [
         r"\bottomrule",
-        r"\end{tabular}}",
+        r"\end{tabular*}",
         r"\vspace{-0.6em}",
         r"\end{table}",
         "",
@@ -64,10 +63,9 @@ def eff_table(eff):
         r"\centering",
         r"\caption{效率对比（RTX 3060 Laptop 6\,GB，FP32，批大小 1，30 次平均）}",
         r"\label{tab:eff}",
-        r"\zihao{-5}",
-        r"\setlength{\tabcolsep}{6pt}",
-        r"\resizebox{\columnwidth}{!}{%",
-        r"\begin{tabular}{@{}l" + "c" * len(cols) + r"@{}}",
+        r"\zihao{6}",
+        r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l" + "c" * len(cols) + r"@{}}",
         r"\toprule",
         "方法 & " + " & ".join(c[1] for c in cols) + r" \\",
         r"\midrule",
@@ -80,7 +78,7 @@ def eff_table(eff):
             v = eff[m][k]
             vals.append("%.1f" % v if k != "latency_s" else "%.3f" % v)
         lines.append("%s & %s \\\\" % (LABEL[m], " & ".join(vals)))
-    lines += [r"\bottomrule", r"\end{tabular}}", r"\vspace{-0.6em}", r"\end{table}", ""]
+    lines += [r"\bottomrule", r"\end{tabular*}", r"\vspace{-0.6em}", r"\end{table}", ""]
     with open(os.path.join(OUT, "eff.tex"), "w", encoding="utf8") as f:
         f.write("\n".join(lines))
     print("wrote eff")
