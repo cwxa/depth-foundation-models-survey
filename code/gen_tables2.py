@@ -11,7 +11,7 @@ NAME = {"da2s": "DA-V2-Small", "da2": "DA-V2-Base", "midas": "MiDaS",
         "da3": "DA-V3"}
 SHORT = {"da2s": "DA-V2-Small", "da2": "DA-V2", "midas": "MiDaS", "da3": "DA-V3"}
 PARAM = {"da2s": 24.8, "da2": 97.5, "midas": 123.1, "da3": 135.4}
-MODE = {"S0": "无对齐（S0）", "S1": "仅尺度（S1）", "S3": "尺度与偏移（S3）"}
+MODE = {"S0": "无对齐（S0）", "S1": "仅尺度（S1）", "S2": "仅偏移（S2）", "S3": "尺度与偏移（S3）"}
 
 
 def f3(v):
@@ -70,7 +70,7 @@ def decomp_table():
         "对齐方式 & " + " & ".join(SHORT[m] for m in models) + r" \\",
         r"\midrule",
     ]
-    for mode in ("S0", "S1", "S3"):
+    for mode in ("S0", "S1", "S2", "S3"):
         cells = []
         for m in models:
             r = by.get(mode, {}).get(m)
